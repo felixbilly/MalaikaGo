@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MalaikaGo – Gas Delivered to Your Door</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --green: #1a8c3c;
+      --green-light: #22a84a;
+      --green-dark: #126a2c;
+      --orange: #f5a623;
+      --orange-alt: #e8821a;
+      --blue: #1b6cb5;
+      --text: #111827;
+      --muted: #6b7280;
+      --bg: #f9fafb;
+      --white: #ffffff;
+      --card: #ffffff;
+      --border: #e5e7eb;
+      --radius: 14px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5 {
+      font-family: 'Sora', sans-serif;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 90px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, .06);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Sora', sans-serif;
+      font-weight: 800;
+      font-size: 1.7rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--orange);
+    }
+
+    .logo-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .logo-icon svg {
+      width: 22px;
+      fill: #fff;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: .92rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--green);
+    }
+
+    .nav-links a.active {
+      font-weight: 700;
+      border-bottom: 2px solid var(--green);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+
+    .menu-toggle .bar {
+      width: 25px;
+      height: 3px;
+      background-color: var(--text);
+      border-radius: 3px;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      font-size: .88rem;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: transform .15s, box-shadow .15s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .15);
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .btn-green-outline {
+      background: transparent;
+      color: var(--green);
+      border: 2px solid var(--green);
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .btn-orange {
+      background: var(--orange-alt);
+      color: #fff;
+    }
+
+    .btn-lg {
+      padding: 14px 30px;
+      font-size: 1rem;
+      border-radius: 10px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #f0faf3 0%, #e6f4f0 50%, #fff 100%);
+      padding: 70px 5% 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(26, 140, 60, .12) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e6f5ec;
+      color: var(--green);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .5px;
+      padding: 5px 12px;
+      border-radius: 100px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .hero-tag::before {
+      /* content: '✅'; */
+      font-size: .85rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 .brand {
+      color: var(--green);
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 30px;
+      line-height: 1.7;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .trust-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .84rem;
+      color: var(--muted);
+    }
+
+    .avatars {
+      display: flex;
+    }
+
+    .avatars span {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      background: var(--green);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: .65rem;
+      font-weight: 700;
+      margin-right: -8px;
+    }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .phone-mockup {
+      width: 220px;
+      background: #111;
+      border-radius: 28px;
+      padding: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
+      border: 3px solid #222;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-12px)
+      }
+    }
+
+    .phone-screen {
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      padding: 10px;
+    }
+
+    .phone-header {
+      background: var(--green);
+      border-radius: 10px;
+      padding: 8px 10px;
+      color: #fff;
+      font-size: .6rem;
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .phone-btn {
+      display: block;
+      border-radius: 7px;
+      padding: 8px;
+      font-size: .65rem;
+      font-weight: 700;
+      font-family: 'Sora', sans-serif;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .phone-btn.green {
+      background: #e6f5ec;
+      color: var(--green);
+      border: 1.5px solid var(--green);
+    }
+
+    .phone-btn.solid {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .gallery-card {
+      background: #f3f4f6;
+      border-radius: 10px;
+      padding: 10px;
+      color: var(--muted);
+      font-size: .55rem;
+    }
+
+    .gallery-title {
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 6px;
+      font-size: .6rem;
+    }
+
+    .gallery-preview {
+      background: #fff;
+      border-radius: 14px;
+      padding: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 96px;
+    }
+
+    .gallery-preview img {
+      max-width: 100%;
+      max-height: 88px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    .gallery-thumbs {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .gallery-thumb {
+      border: none;
+      background: #e6f5ec;
+      color: var(--green);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: .62rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .15s, background .15s, color .15s;
+    }
+
+    .gallery-thumb.active,
+    .gallery-thumb:hover {
+      background: var(--green);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .gas-cylinders {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .cylinder-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cylinder {
+      width: 64px;
+      height: 72px;
+      border-radius: 10px;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cylinder::before {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 8px;
+      background: rgba(255, 255, 255, .25);
+      border-radius: 4px;
+    }
+
+    .cylinder-label {
+      font-size: .7rem;
+      font-weight: 700;
+      color: var(--text);
+      text-align: center;
+    }
+
+    .cylinder-kgas {
+      background-image: url("images/Rubis-k-gas-13kgs-lpg-gas.jpg");
+    }
+
+    .cylinder-total {
+      background-image: url("images/Total.jfif");
+    }
+
+    .cylinder-oryx {
+      background-image: url("images/mg-50kg-1.png");
+    }
+
+    .cylinder-progas {
+      background-image: url("images/PROgas.jpg");
+    }
+
+
+
+
+    /* ── SCROLLING IMAGES ── */
+    .scrolling-images {
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      padding: 40px 0;
+      position: relative;
+    }
+
+    .scroll-track {
+      display: flex;
+      width: max-content;
+      animation: smoothScroll 20s linear infinite;
+    }
+
+    .scroll-track img {
+      width: 220px;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-right: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Smooth Infinite Loop */
+    @keyframes smoothScroll {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(calc(-240px * 5));
+      }
+    }
+
+    /* Optional fade edges */
+    .scrolling-images::before,
+    .scrolling-images::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 100px;
+      height: 100%;
+      z-index: 2;
+    }
+
+    .scrolling-images::before {
+      left: 0;
+      background: linear-gradient(to right, var(--bg), transparent);
+    }
+
+    .scrolling-images::after {
+      right: 0;
+      background: linear-gradient(to left, var(--bg), transparent);
+    }
+
+    @keyframes scroll {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 50px;
+      font-size: 1rem;
+    }
+
+    .underline-green {
+      display: inline-block;
+      border-bottom: 3px solid var(--green);
+      padding-bottom: 2px;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .how-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 32px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, .05);
+    }
+
+    .how-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: var(--green);
+      letter-spacing: .3px;
+    }
+
+    .how-card h3.blue {
+      color: var(--blue);
+    }
+
+    .steps {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      flex: 1;
+      position: relative;
+    }
+
+    .step:not(:last-child)::after {
+      content: '→';
+      position: absolute;
+      right: -10px;
+      top: 22px;
+      font-size: 1.2rem;
+      color: var(--border);
+    }
+
+    .step-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #f0faf3;
+      border: 2px solid var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+      position: relative;
+    }
+
+    .step-icon-img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .step-num {
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      width: 18px;
+      height: 18px;
+      background: var(--green);
+      color: #fff;
+      font-size: .6rem;
+      font-weight: 700;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+    }
+
+    .step p {
+      font-size: .78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .step p strong {
+      display: block;
+      color: var(--text);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .how-card .step-icon {
+      border-color: var(--blue);
+      background: #eff6ff;
+    }
+
+    .how-card .step-num {
+      background: var(--blue);
+    }
+
+    .unlock-banner {
+      margin-top: 24px;
+      background: #e6f5ec;
+      border-radius: 10px;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--green);
+      justify-content: center;
+    }
+
+    /* ── FEATURES ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: .95rem;
+      line-height: 1.5;
+    }
+
+    .feature-list li .check {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border-radius: 50%;
+      background: var(--green);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: .7rem;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .feature-list li .check.blue {
+      background: var(--blue);
+    }
+
+    .store-badges {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .store-badge {
+      background: #111;
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .8rem;
+      font-family: 'Sora', sans-serif;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .store-badge span.sub {
+      font-size: .65rem;
+      font-weight: 400;
+      opacity: .7;
+      display: block;
+    }
+
+    .delivery-visual {
+      background: linear-gradient(135deg, #e6f5ec, #f0faf3);
+      border-radius: 20px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .delivery-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+      font-size: .88rem;
+    }
+
+    .delivery-item .icon-wrap {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      background: #e6f5ec;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+
+    .delivery-item strong {
+      display: block;
+      font-weight: 600;
+    }
+
+    .delivery-item span {
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    /* ── AUDIENCE CARDS ── */
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .audience-card {
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .04);
+    }
+
+    .audience-card.green {
+      border-top: 4px solid var(--green);
+    }
+
+    .audience-card.blue {
+      border-top: 4px solid var(--blue);
+    }
+
+    .audience-card.orange {
+      border-top: 4px solid var(--orange-alt);
+    }
+
+    .audience-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .audience-card h3.green {
+      color: var(--green);
+    }
+
+    .audience-card h3.blue {
+      color: var(--blue);
+    }
+
+    .audience-card h3.orange {
+      color: var(--orange-alt);
+    }
+
+    .audience-card .tagline {
+      font-size: .84rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .audience-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .audience-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .85rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .dot.green {
+      background: var(--green);
+    }
+
+    .dot.blue {
+      background: var(--blue);
+    }
+
+    .dot.orange {
+      background: var(--orange-alt);
+    }
+
+    .audience-card .cta-row {
+      margin-top: 20px;
+    }
+
+    /* fund mini card */
+    .fund-mini {
+      background: #fff;
+      border-radius: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      margin-top: 12px;
+      font-size: .78rem;
+    }
+
+    .fund-mini .label {
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .fund-mini .amount {
+      font-family: 'Sora', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--orange-alt);
+    }
+
+    .fund-mini .stats {
+      display: flex;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .fund-mini .stats div strong {
+      font-size: .95rem;
+      font-weight: 700;
+    }
+
+    .fund-mini .stats div span {
+      color: var(--muted);
+      font-size: .72rem;
+      display: block;
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--green-dark);
+      padding: 38px 5%;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+
+    .stat-item {
+      color: #fff;
+    }
+
+    .stat-num {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 800;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: .82rem;
+      opacity: .75;
+      margin-top: 4px;
+    }
+
+    .stat-icon {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-section {
+      background: #fff;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .testimonial-card {
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 12px;
+      left: 18px;
+      font-size: 3rem;
+      color: var(--green);
+      opacity: .2;
+      font-family: 'Sora', sans-serif;
+      line-height: 1;
+    }
+
+    .testimonial-card p {
+      font-size: .88rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 16px;
+      padding-top: 10px;
+    }
+
+    .stars {
+      color: #f5a623;
+      font-size: .9rem;
+      margin-bottom: 10px;
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .reviewer-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: .85rem;
+      font-family: 'Sora', sans-serif;
+    }
+
+    .reviewer-name {
+      font-weight: 700;
+      font-size: .88rem;
+    }
+
+    .reviewer-loc {
+      font-size: .75rem;
+      color: var(--muted);
+    }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: var(--green-dark);
+      padding: 60px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      color: #fff;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .cta-banner p {
+      color: rgba(255, 255, 255, .7);
+      font-size: 1rem;
+    }
+
+    .cta-banner .cta-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-white {
+      background: #fff;
+      color: var(--green);
+    }
+
+    .btn-outline-white {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, .5);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0f1a14;
+      color: rgba(255, 255, 255, .7);
+      padding: 50px 5% 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr repeat(4, 1fr);
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand .logo {
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .footer-brand p {
+      font-size: .84rem;
+      line-height: 1.6;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .social-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .1);
+      display: grid;
+      place-items: center;
+      font-size: .8rem;
+      text-decoration: none;
+      color: #fff;
+      transition: background .2s;
+    }
+
+    .social-btn:hover {
+      background: var(--green);
+    }
+
+    .footer-col h5 {
+      font-size: .82rem;
+      font-weight: 700;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      margin-bottom: 14px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-col ul a {
+      color: rgba(255, 255, 255, .6);
+      text-decoration: none;
+      font-size: .85rem;
+      transition: color .2s;
+    }
+
+    .footer-col ul a:hover {
+      color: var(--green);
+    }
+
+    .app-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, .08);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-size: .78rem;
+      transition: background .2s;
+    }
+
+    .app-badge:hover {
+      background: var(--green);
+    }
+
+    .app-badge span.sub {
+      font-size: .62rem;
+      opacity: .7;
+      display: block;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      padding-top: 20px;
+      text-align: center;
+      font-size: .8rem;
+      color: rgba(255, 255, 255, .35);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width: 900px) {
+
+      .hero,
+      .how-grid,
+      .features-grid,
+      .audience-grid,
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-bar {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 90px;
+        left: 0;
+        width: 100%;
+        background: var(--white);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 5%;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        gap: 20px;
+        transform: translateY(-150%);
+        opacity: 0;
+        transition: all 0.3s ease-in-out;
+        z-index: -1;
+        display: flex;
+      }
+
+      .nav-links.active {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .nav-links li {
+        width: 100%;
+      }
+
+      .nav-links a {
+        font-size: 1.1rem;
+        display: block;
+        padding: 12px 0;
+        width: 100%;
+        border-bottom: 1px solid #eee;
+      }
+
+      .nav-links a.active {
+        border-bottom: 2px solid var(--green);
+      }
+
+      .menu-toggle.is-active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+      }
+
+      .menu-toggle.is-active .bar:nth-child(2) {
+        opacity: 0;
+      }
+
+      .menu-toggle.is-active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+      }
+
+      .nav-download-btn {
+        display: none;
+      }
+
+      .gas-cylinders {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 30px;
+      }
+    }
+
+    /* ============================= */
+    /* ULTRA MOBILE RESPONSIVE FIXES */
+    /* ============================= */
+
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Prevent content overflow */
+    section,
+    div,
+    nav,
+    footer {
+      max-width: 100%;
+    }
+
+    /* ---------- 650px ---------- */
+    @media (max-width: 650px) {
+
+      nav {
+        padding: 0 12px;
+        height: auto;
+        min-height: 75px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .logo {
+        font-size: 1.1rem;
+        gap: 8px;
+      }
+
+      .logo-icon {
+        width: 50px;
+        height: 50px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 40px 14px;
+        gap: 30px;
+        text-align: center;
+      }
+
+      .hero p br,
+      .hero h1 br {
+        display: none;
+      }
+
+      .hero-ctas {
+        justify-content: center;
+      }
+
+      .phone-mockup {
+        width: 100%;
+        max-width: 240px;
+      }
+
+      .gas-cylinders {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .how-grid,
+      .features-grid,
+      .audience-grid,
+      .testimonials-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-bar {
+        grid-template-columns: 1fr 1fr;
+        padding: 25px 12px;
+        gap: 20px;
+      }
+
+      .steps {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .step:not(:last-child)::after {
+        display: none;
+      }
+
+      .cta-banner {
+        padding: 35px 14px;
+        text-align: center;
+        justify-content: center;
+      }
+
+      .cta-btns {
+        justify-content: center;
+      }
+
+      .scroll-track img {
+        width: 150px;
+        height: 95px;
+      }
+    }
+
+    /* ---------- 400px ---------- */
+    @media (max-width: 400px) {
+
+      body {
+        font-size: 14px;
+      }
+
+      .hero h1 {
+        font-size: 1.6rem;
+      }
+
+      .hero p {
+        font-size: .9rem;
+      }
+
+      .btn,
+      .btn-lg {
+        width: 100%;
+        justify-content: center;
+        padding: 12px;
+        font-size: .9rem;
+      }
+
+      .nav-links {
+        padding: 15px;
+      }
+
+      .stats-bar {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-num {
+        font-size: 1.5rem;
+      }
+
+      .section-title {
+        font-size: 1.3rem;
+      }
+
+      .section-subtitle {
+        font-size: .85rem;
+        padding: 0 10px;
+      }
+
+      .how-card,
+      .testimonial-card,
+      .audience-card {
+        padding: 18px;
+      }
+
+      .delivery-item {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .store-badges,
+      .hero-ctas,
+      .cta-btns {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .store-badge,
+      .app-badge {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    /* ---------- 250px ---------- */
+    @media (max-width: 250px) {
+
+      html {
+        font-size: 12px;
+      }
+
+      nav {
+        padding: 8px;
+      }
+
+      .logo {
+        font-size: .8rem;
+      }
+
+      .logo-icon {
+        width: 36px;
+        height: 36px;
+      }
+
+      .hero {
+        padding: 20px 8px;
+      }
+
+      .hero h1 {
+        font-size: 1.2rem;
+        line-height: 1.3;
+      }
+
+      .hero p {
+        font-size: .75rem;
+      }
+
+      .btn,
+      .btn-lg {
+        font-size: .72rem;
+        padding: 10px 6px;
+      }
+
+      .phone-mockup {
+        max-width: 180px;
+        padding: 6px;
+      }
+
+      .gallery-thumb {
+        font-size: .5rem;
+        padding: 4px 5px;
+      }
+
+      .cylinder {
+        width: 42px;
+        height: 50px;
+      }
+
+      .cylinder-label {
+        font-size: .5rem;
+      }
+
+      .scroll-track img {
+        width: 100px;
+        height: 65px;
+      }
+
+      .stat-num {
+        font-size: 1.1rem;
+      }
+
+      .stat-label {
+        font-size: .65rem;
+      }
+
+      .testimonial-card p,
+      .feature-list li,
+      .audience-list li {
+        font-size: .72rem;
+      }
+
+      footer {
+        padding: 30px 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="logo">
+      <div class="logo-icon">
+        <img src="images/malaika-logo2-today.png" alt="MalaikaGo Logo"
+          style="width: 100%; height: 100%; object-fit: contain;" />
+      </div>
+      Malaika<span>Go</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#">How It Works</a></li>
+      <li><a href="#">For Suppliers</a></li>
+      <li><a href="#">For Drivers</a></li>
+      <li><a href="#">Investors</a></li>
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">Help</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#" class="btn btn-green nav-download-btn">⬇ Download App</a>
+      <div class="menu-toggle" id="mobile-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">Delivering Trust, One Home at a Time</div>
+      <h1>Gas imeisha?<br><span class="brand">Malaika<span style="color: var(--orange);">Go</span></span><br>has you
+        covered.</h1>
+      <p>Buy gas instantly or get it on credit —<br>delivered to your doorstep in minutes.</p>
+      <div class="hero-ctas">
+        <a href="#" class="btn btn-green btn-lg">🛒 Buy Gas Now <small style="font-weight:400;opacity:.75">Pay
+            Now</small></a>
+        <a href="#" class="btn btn-blue btn-lg">💳 Kopa Gas <small style="font-weight:400;opacity:.75">Pay
+            Later</small></a>
+      </div>
+      <div class="trust-row">
+        <div class="avatars">
+          <span>FW</span><span>JM</span><span>MA</span><span>+</span>
+        </div>
+        Trusted by thousands of households across Kenya 🇰🇪
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="phone-mockup">
+        <div class="phone-screen">
+          <div class="phone-header">🛒 MalaikaGo</div>
+          <div class="phone-btn green">🔄 KOPA GAS</div>
+          <div class="phone-btn solid">🛒 BUY GAS</div>
+          <div style="height:8px"></div>
+          <div class="gallery-card">
+            <div class="gallery-title">Popular Sizes</div>
+            <div class="gallery-preview">
+              <img id="galleryMain" src="images/Total.jfif" alt="Gas order preview" />
+            </div>
+            <div class="gallery-thumbs">
+              <button class="gallery-thumb active" type="button" data-src="images/Total.jfif">6kg</button>
+              <button class="gallery-thumb" type="button" data-src="images/Rubis-k-gas-13kgs-lpg-gas.jpg">13kg</button>
+              <button class="gallery-thumb" type="button" data-src="images/lake gas.jfif">22kg</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="gas-cylinders">
+        <div class="cylinder-card">
+          <div class="cylinder cylinder-kgas"></div>
+          <div class="cylinder-label">K-GAS</div>
+        </div>
+        <div class="cylinder-card">
+          <div class="cylinder cylinder-total"></div>
+          <div class="cylinder-label">TOTAL</div>
+        </div>
+        <div class="cylinder-card">
+          <div class="cylinder cylinder-oryx"></div>
+          <div class="cylinder-label">MEN-GAS</div>
+        </div>
+        <div class="cylinder-card">
+          <div class="cylinder cylinder-progas"></div>
+          <div class="cylinder-label">PROGAS</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- SCROLLING IMAGES -->
+  <section class="scrolling-images">
+    <div class="scroll-track">
+
+      <!-- FIRST SET -->
+      <img src="images/Total.jfif" alt="Gas cylinder">
+      <img src="images/Rubis-k-gas-13kgs-lpg-gas.jpg" alt="Gas cylinder">
+      <img src="images/lake gas.jfif" alt="Gas cylinder">
+      <img src="images/PROgas.jpg" alt="Gas cylinder">
+      <img src="images/mg-50kg-1.png" alt="Gas cylinder">
+
+      <!-- DUPLICATE SET FOR SMOOTH LOOP -->
+      <img src="images/Total.jfif" alt="Gas cylinder">
+      <img src="images/Rubis-k-gas-13kgs-lpg-gas.jpg" alt="Gas cylinder">
+      <img src="images/lake gas.jfif" alt="Gas cylinder">
+      <img src="images/PROgas.jpg" alt="Gas cylinder">
+      <img src="images/mg-50kg-1.png" alt="Gas cylinder">
+
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section style="background:#fff"><br>
+    <h2 class="section-title"><span class="underline-green">How It Works</span></h2>
+    <p class="section-subtitle">Two easy ways to get gas delivered to your door</p>
+    <div class="how-grid">
+      <div class="how-card">
+        <h3>🛒 BUY NOW (PAY NOW)</h3>
+        <div class="steps">
+          <div class="step">
+            <div class="step-icon"><img src="images/icons/7413668.png" alt="Gas" class="step-icon-img" /><span
+                class="step-num">1</span></div>
+            <p><strong>Choose your gas size</strong>Pick from 6kg to 50kg</p>
+          </div>
+          <div class="step">
+            <div class="step-icon"><img src="images/icons/6184467.png" alt="Gas" class="step-icon-img" /><span
+                class="step-num">1</span></div>
+            <p><strong>Pay via M-Pesa</strong>Fast & secure payment</p>
+          </div>
+          <div class="step">
+            <div class="step-icon"><img src="images/icons/10039536.png" alt="Gas" class="step-icon-img" /><span
+                class="step-num">1</span></div>
+
+            <p><strong>Get fast delivery</strong>In minutes to your door</p>
+          </div>
+        </div>
+      </div>
+      <div class="how-card">
+        <h3 class="blue">💳 KOPA GAS (PAY LATER)</h3>
+        <div class="steps">
+          <div class="step">
+            <div class="step-icon"><img src="images/icons/3437364.png" alt="Gas" class="step-icon-img" /><span
+                class="step-num">1</span></div>
+
+            <p><strong>Use the app</strong>Build order history</p>
+          </div>
+          <div class="step">
+            <div class="step-icon"><img src="images/icons/1019607.png" alt="Gas" class="step-icon-img" /><span
+                class="step-num">1</span></div>
+            <p><strong>Unlock Kopa Gas</strong>After 2 purchases</p>
+          </div>
+          <div class="step">
+            <div class="step-icon"><img src="images/icons/11560100.png" alt="Gas" class="step-icon-img" /><span
+                class="step-num">1</span></div>
+            <p><strong>Pay in easy installments</strong>Flexible plans</p>
+          </div>
+        </div>
+        <div class="unlock-banner">Buy twice, unlock Kopa Gas.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section style="background:var(--bg)">
+    <div class="features-grid">
+      <div>
+        <h2 style="font-size:clamp(1.4rem,2.5vw,2rem);font-weight:800;margin-bottom:20px">Everything you need<br>in one
+          app</h2>
+        <ul class="feature-list">
+          <li><span class="check">✓</span> Find nearby gas suppliers instantly</li>
+          <li><span class="check">✓</span> Secure payments via M-Pesa</li>
+          <li><span class="check">✓</span> Real-time delivery tracking</li>
+          <li><span class="check">✓</span> Order history & digital receipts</li>
+          <li><span class="check">✓</span> 24/7 customer support</li>
+        </ul>
+        <div class="store-badges">
+          <a href="#" class="store-badge">
+            <span style="font-size:1.3rem">▶</span>
+            <div><span class="sub">Get it on</span>Google Play</div>
+          </a>
+          <a href="#" class="store-badge">
+            <span style="font-size:1.3rem">🍎</span>
+            <div><span class="sub">Download on the</span>App Store</div>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h2 style="font-size:clamp(1.4rem,2.5vw,2rem);font-weight:800;color:var(--blue);margin-bottom:20px">Safe, Fast
+          &<br>Verified Delivery</h2>
+        <div class="delivery-visual">
+          <div class="delivery-item">
+            <div class="icon-wrap">📍</div>
+            <div><strong>GPS Tracking</strong><span>Track every order in real-time</span></div>
+          </div>
+          <div class="delivery-item">
+            <div class="icon-wrap">🔐</div>
+            <div><strong>OTP Confirmation</strong><span>Verified on every delivery</span></div>
+          </div>
+          <div class="delivery-item">
+            <div class="icon-wrap">✅</div>
+            <div><strong>Verified Drivers</strong><span>Background-checked & trained</span></div>
+          </div>
+          <div class="delivery-item">
+            <div class="icon-wrap">⛽</div>
+            <div><strong>No Fake Refills</strong><span>100% genuine gas, always</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section><br>
+
+  <!-- FOR SUPPLIERS / DRIVERS / INVESTORS -->
+  <section style="background:#fff">
+    <h2 class="section-title"><span class="underline-green">Join the MalaikaGo Ecosystem</span></h2>
+    <p class="section-subtitle">Whether you supply, deliver, or invest — there's a place for you</p>
+    <div class="audience-grid">
+      <!-- Suppliers -->
+      <div class="audience-card green">
+        <h3 class="green">For Suppliers & Petrol Stations</h3>
+        <p class="tagline">Grow your business with MalaikaGo.</p>
+        <ul class="audience-list">
+          <li><span class="dot green"></span> Instant payments</li>
+          <li><span class="dot green"></span> Zero credit risk</li>
+          <li><span class="dot green"></span> More customers</li>
+          <li><span class="dot green"></span> Access to analytics</li>
+          <li><span class="dot green"></span> Co-branded marketing</li>
+        </ul>
+        <div class="cta-row" style="margin-top:20px">
+          <a href="#" class="btn btn-green">Join Our Network →</a>
+        </div>
+      </div>
+      <!-- Drivers -->
+      <div class="audience-card blue">
+        <h3 class="blue">For Drivers</h3>
+        <p class="tagline">Earn more with flexible deliveries.</p>
+        <ul class="audience-list">
+          <li><span class="dot blue"></span> Daily & weekly income</li>
+          <li><span class="dot blue"></span> Flexible work hours</li>
+          <li><span class="dot blue"></span> More delivery jobs</li>
+          <li><span class="dot blue"></span> Ratings & rewards</li>
+          <li><span class="dot blue"></span> Insurance partnerships</li>
+        </ul>
+        <div class="cta-row" style="margin-top:20px">
+          <a href="#" class="btn btn-blue">Register as Driver →</a>
+        </div>
+      </div>
+      <!-- Investors -->
+      <div class="audience-card orange">
+        <h3 class="orange">Invest in the Kopa Gas Economy</h3>
+        <p class="tagline">Be part of a growing impact.</p>
+        <ul class="audience-list">
+          <li><span class="dot orange"></span> Fund gas access for households</li>
+          <li><span class="dot orange"></span> Earn attractive returns</li>
+          <li><span class="dot orange"></span> Transparent & secure</li>
+          <li><span class="dot orange"></span> Real-time dashboard</li>
+          <li><span class="dot orange"></span> Make impact. Earn returns.</li>
+        </ul>
+        <div class="fund-mini">
+          <div class="label">Kopa Fund Overview</div>
+          <div class="amount">KES 1,250,000</div>
+          <div class="stats">
+            <div><strong>320</strong><span>Active Loans</span></div>
+            <div><strong style="color:var(--green)">12.5%</strong><span>Returns YTD</span></div>
+          </div>
+        </div>
+        <div class="cta-row" style="margin-top:14px">
+          <a href="#" class="btn btn-orange">Invest Now →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <br>
+
+  <div class="stats-bar">
+
+    <div class="stat-item">
+      <span class="stat-icon">😊</span>
+      <span class="stat-num" data-target="10000">0</span>
+      <div class="stat-label">Happy Customers</div>
+    </div>
+
+    <div class="stat-item">
+      <span class="stat-icon">🏪</span>
+      <span class="stat-num" data-target="500">0</span>
+      <div class="stat-label">Active Suppliers</div>
+    </div>
+
+    <div class="stat-item">
+      <span class="stat-icon">🧑‍💼</span>
+      <span class="stat-num" data-target="1200">0</span>
+      <div class="stat-label">Verified Drivers</div>
+    </div>
+
+    <div class="stat-item">
+      <span class="stat-icon">🚚</span>
+      <span class="stat-num" data-target="50000">0</span>
+      <div class="stat-label">Deliveries Completed</div>
+    </div>
+
+    <div class="stat-item">
+      <span class="stat-icon">📍</span>
+      <span class="stat-num" data-target="20">0</span>
+      <div class="stat-label">Areas Covered</div>
+    </div>
+
+  </div>
+
+  <br>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section">
+    <h2 class="section-title"><span class="underline-green">What Our Customers Say</span></h2>
+    <p class="section-subtitle">Trusted across Nairobi and beyond</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>MalaikaGo saved me at night when gas finished! Delivery was fast and the driver was so friendly and
+          professional.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">FW</div>
+          <div>
+            <div class="reviewer-name">– Faith W.</div>
+            <div class="reviewer-loc">Westlands, Nairobi</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>Kopa Gas helped me manage my budget. I can now cook without worrying about running out of gas every week.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:var(--blue)">JM</div>
+          <div>
+            <div class="reviewer-name">– James M.</div>
+            <div class="reviewer-loc">Embakasi, Nairobi</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>Best app for gas! Easy to use and I love the payment options. Highly recommend to every household in Kenya.
+        </p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:var(--orange-alt)">MA</div>
+          <div>
+            <div class="reviewer-name">– Mary A.</div>
+            <div class="reviewer-loc">Kilimani, Nairobi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER --><br>
+  <div class="cta-banner">
+    <div>
+      <h2>Never run out of gas again.</h2>
+      <p>Buy now or pay later with MalaikaGo.</p>
+    </div>
+    <div class="cta-btns">
+      <a href="#" class="btn btn-white btn-lg">🛒 Buy Gas Now</a>
+      <a href="#" class="btn btn-outline-white btn-lg">⬇ Download App</a>
+    </div>
+  </div><br>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <div class="logo-icon">
+            <img src="images/malaika-logo2-today.png" alt="MalaikaGo Logo"
+              style="width: 100%; height: 100%; object-fit: contain;" />
+          </div>
+          Malaika<span>Go</span>
+        </a>
+        <p>Delivering trust,<br>one home at a time.</p>
+        <div class="social-row">
+          <a href="#" class="social-btn">f</a>
+          <a href="#" class="social-btn">ig</a>
+          <a href="#" class="social-btn">wa</a>
+          <a href="#" class="social-btn">tw</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Support</h5>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Partners</h5>
+        <ul>
+          <li><a href="#">For Suppliers</a></li>
+          <li><a href="#">For Drivers</a></li>
+          <li><a href="#">Investors</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Download the App</h5>
+        <a href="#" class="app-badge"><span style="font-size:1.2rem">▶</span>
+          <div><span class="sub">Get it on</span>Google Play</div>
+        </a>
+        <a href="#" class="app-badge"><span style="font-size:1.2rem">🍎</span>
+          <div><span class="sub">Download on the</span>App Store</div>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2024 MalaikaGo. All rights reserved.</div>
+  </footer>
+
+  <script>
+    (function () {
+      const images = [
+        'images/Total.jfif',
+        'images/Rubis-k-gas-13kgs-lpg-gas.jpg',
+        'images/lake gas.jfif'
+      ];
+      let currentIndex = 0;
+      const mainImage = document.getElementById('galleryMain');
+      const thumbs = document.querySelectorAll('.gallery-thumb');
+
+      function updateGallery(index) {
+        currentIndex = (index + images.length) % images.length;
+        mainImage.src = images[currentIndex];
+        thumbs.forEach((thumb, thumbIndex) => {
+          thumb.classList.toggle('active', thumbIndex === currentIndex);
+        });
+      }
+
+      thumbs.forEach((thumb, index) => {
+        thumb.addEventListener('click', function () {
+          updateGallery(index);
+        });
+      });
+
+      setInterval(function () {
+        updateGallery(currentIndex + 1);
+      }, 4000);
+
+      const mobileMenu = document.getElementById('mobile-menu');
+      const navLinks = document.getElementById('nav-links');
+
+      if (mobileMenu) {
+        mobileMenu.addEventListener('click', function () {
+          mobileMenu.classList.toggle('is-active');
+          navLinks.classList.toggle('active');
+        });
+      }
+    })();
+  </script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const counters = document.querySelectorAll('.stat-num');
+      let started = false;
+
+      function animateCounters() {
+
+        if (started) return;
+        started = true;
+
+        counters.forEach(counter => {
+
+          const target = +counter.dataset.target;
+          let current = 0;
+
+          const duration = 2000; // total animation time
+          const increment = target / (duration / 16);
+
+          function updateCounter() {
+
+            current += increment;
+
+            if (current < target) {
+
+              counter.innerText = Math.floor(current).toLocaleString();
+
+              requestAnimationFrame(updateCounter);
+
+            } else {
+
+              // Final formatting
+              if (target >= 1000) {
+
+                if (target >= 10000) {
+                  counter.innerText = (target / 1000) + 'K+';
+                } else {
+                  counter.innerText = target.toLocaleString() + '+';
+                }
+
+              } else {
+
+                counter.innerText = target + '+';
+
+              }
+
+            }
+
+          }
+
+          updateCounter();
+
+        });
+
+      }
+
+      // Detect when stats section enters screen
+      const statsSection = document.querySelector('.stats-bar');
+
+      function checkScroll() {
+
+        const sectionTop = statsSection.getBoundingClientRect().top;
+        const screenHeight = window.innerHeight;
+
+        if (sectionTop < screenHeight - 100) {
+          animateCounters();
+          window.removeEventListener('scroll', checkScroll);
+        }
+
+      }
+
+      // Run immediately in case already visible on reload
+      checkScroll();
+
+      // Listen for scrolling
+      window.addEventListener('scroll', checkScroll);
+
+    });
+  </script>
+
+  <!-- <script>
+    const counters = document.querySelectorAll('.stat-num');
+
+    const startCounting = () => {
+      counters.forEach(counter => {
+
+        const target = +counter.getAttribute('data-target');
+        const speed = 200;
+        const increment = target / speed;
+
+        const updateCount = () => {
+          const current = +counter.innerText.replace(/,/g, '');
+
+          if (current < target) {
+
+            counter.innerText = Math.ceil(current + increment).toLocaleString();
+
+            setTimeout(updateCount, 10);
+
+          } else {
+
+            // Final formatting
+            if (target >= 1000) {
+
+              if (target >= 10000) {
+                counter.innerText = (target / 1000) + 'K+';
+              } else {
+                counter.innerText = target.toLocaleString() + '+';
+              }
+
+            } else {
+              counter.innerText = target + '+';
+            }
+          }
+        };
+
+        updateCount();
+
+      });
+    };
+
+    // Start when section appears
+    const statsSection = document.querySelector('.stats-bar');
+
+    const observer = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        startCounting();
+        observer.disconnect();
+      }
+    }, {
+      threshold: 0.5
+    });
+
+    observer.observe(statsSection);
+  </script> -->
+</body>
+
+</html>
